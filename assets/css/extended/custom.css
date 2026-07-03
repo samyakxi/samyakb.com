@@ -431,6 +431,30 @@ body:not(.dark) .related-posts li:not(:last-child) {
 }
 /* end `tree` style table of contents */
 
+.toc {
+    position: relative;
+    box-shadow: none;
+}
+
+/* striped shadow layer */
+.toc::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translate(6px, 6px); /* shadow offset */
+    z-index: -1;
+
+    background: repeating-linear-gradient(
+        135deg,
+        var(--primary) 0px,
+        var(--primary) 2px,
+        transparent 2px,
+        transparent 6px
+    );
+
+    border: 1px solid var(--primary);
+}
+
 /* floating table of contents */
 .dynamic-toc {
     position: fixed;
@@ -498,13 +522,7 @@ body:not(.dark) .related-posts li:not(:last-child) {
     color: var(--link-hover-fg);
 }
 
-/* light mode ToC drop shadow */
-.toc {
-    box-shadow: 5px 5px var(--primary);
-}
-
 /* dark mode ToC drop shadow*/
-.dark .toc,
 .dark .dynamic-toc {
     box-shadow: 5px 5px var(--tertiary);
 }
