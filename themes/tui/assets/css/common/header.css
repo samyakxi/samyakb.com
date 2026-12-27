@@ -1,50 +1,97 @@
+.header {
+    width: 100%;
+    background-color: var(--theme);
+}
+
 .nav {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 0.7rem;
     width: 100%;
     max-width: var(--main-width);
     margin: 0 auto;
-    padding: 0.75rem var(--gap);
-    line-height: 1.5;
+    padding: 1.5rem var(--gap) 0.9rem;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.4;
 }
 
-.nav a {
-    display: block;
-}
-
-.logo,
-.menu {
+.header-top {
     display: flex;
     align-items: center;
-    margin: 0;
+    justify-content: space-between;
+    gap: 1rem;
 }
 
-.logo {
-    flex-wrap: inherit;
-}
-
-.logo a {
-    font-size: 24px;
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--content);
+    text-decoration: none;
+    font-size: 1rem;
     font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    padding: 2px 4px 2px 0;
+    transition: color 120ms ease, background-color 120ms ease;
 }
 
-.logo a img, .logo a svg {
-    display: inline;
-    vertical-align: middle;
-    pointer-events: none;
-    transform: translate(0, -10%);
-    margin-inline-end: 8px;
+.brand-mark {
+    flex-shrink: 0;
+    color: var(--tint);
+    transition: color 120ms ease, transform 220ms steps(2);
+}
+
+.brand-name {
+    white-space: nowrap;
+}
+
+.brand:hover,
+.brand:focus-visible {
+    color: var(--link-hover-fg);
+    background-color: var(--link-hover-bg);
+    background-clip: border-box;
+    padding: 2px 4px;
+    margin-inline-start: -4px;
+    text-decoration: none;
+    outline: none;
+}
+
+.brand:hover .brand-mark,
+.brand:focus-visible .brand-mark {
+    color: var(--link-hover-fg);
+    transform: rotate(45deg);
+}
+
+.header-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
 }
 
 button#theme-toggle {
-    font-size: 26px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 2px 4px;
     margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1;
+    color: var(--tint);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 120ms ease, background-color 120ms ease;
+}
+
+.ascii-bracket {
+    color: var(--tertiary);
+    transition: color 120ms ease;
 }
 
 body.dark #moon {
-    vertical-align: middle;
     display: none;
 }
 
@@ -54,37 +101,85 @@ body:not(.dark) #sun {
 
 #moon,
 #sun {
+    display: block;
     color: var(--tint);
+    transition: color 120ms ease;
 }
 
-#moon:hover,
-#sun:hover {
-    filter: brightness(75%);
+button#theme-toggle:hover,
+button#theme-toggle:focus-visible {
+    color: var(--link-hover-fg);
+    background-color: var(--link-hover-bg);
+    outline: none;
+}
+
+button#theme-toggle:hover .ascii-bracket,
+button#theme-toggle:focus-visible .ascii-bracket,
+button#theme-toggle:hover #moon,
+button#theme-toggle:hover #sun,
+button#theme-toggle:focus-visible #moon,
+button#theme-toggle:focus-visible #sun {
+    color: var(--link-hover-fg);
 }
 
 .menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.9rem;
     list-style: none;
-    word-break: keep-all;
-    overflow-x: auto;
-    white-space: nowrap;
+    margin: 0;
+    padding: 0;
 }
 
-.menu li a span {
-    padding: 1px 3px 1px 3px;
+.menu li {
+    margin: 0;
+    padding: 0;
 }
 
-.menu li + li {
-    margin-inline-start: var(--gap);
-}
-
-.menu .active {
-    color: var(--theme);
-    background-color: var(--tint);
-}
-
-.logo-switches {
-    flex-wrap: inherit;
+.menu a {
     display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 1px 4px;
+    margin-inline-start: -4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--secondary);
+    text-decoration: none;
+    transition: color 120ms ease, background-color 120ms ease;
+}
+
+.menu a .ext-arrow {
+    font-size: 0.78em;
+    color: var(--tertiary);
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+    color: var(--link-hover-fg);
+    background-color: var(--link-hover-bg);
+    background-clip: border-box;
+    text-decoration: none;
+    outline: none;
+}
+
+.menu a:hover .ext-arrow,
+.menu a:focus-visible .ext-arrow {
+    color: var(--link-hover-fg);
+}
+
+.menu a.active {
+    color: var(--link-hover-fg);
+    background-color: var(--tint);
+    font-weight: 600;
+}
+
+.menu a.active:hover,
+.menu a.active:focus-visible {
+    color: var(--link-hover-fg);
+    background-color: var(--link-hover-bg);
 }
 
 #menu-toggle {
@@ -94,44 +189,65 @@ body:not(.dark) #sun {
 #menu-trigger {
     display: none;
     cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1;
+    color: var(--secondary);
+    padding: 3px 4px;
+    user-select: none;
+    transition: color 120ms ease, background-color 120ms ease;
 }
 
-/* hamburger menu on smaller screens */
-/* Source: https://github.com/adityatelange/hugo-PaperMod/discussions/943 */
-@media screen and (width <= 768px) {
-    .menu {
-        list-style: none;
-        position: absolute;
-        right: 0;
-        z-index: 5;
-        margin-bottom: var(--gap);
-        padding: var(--gap);
-        background: var(--theme);
-        border: 1px solid var(--primary);
-        line-height: 2.5;
-        margin: calc(var(--header-height) - var(--gap)) var(--gap);
-        display: block;
-        box-shadow: 5px 5px var(--secondary);
-    }
+#menu-trigger .menu-close {
+    display: none;
+}
 
-    .list .menu {
-        background: var(--theme);
-    }
+#menu-trigger:hover {
+    color: var(--link-hover-fg);
+    background-color: var(--link-hover-bg);
+}
 
-    .menu li+li {
-        margin-inline-start: 0;
+#menu-toggle:checked ~ .header-top #menu-trigger .menu-open {
+    display: none;
+}
+
+#menu-toggle:checked ~ .header-top #menu-trigger .menu-close {
+    display: inline;
+}
+
+/* collapsible inline menu on small screens */
+@media screen and (width <= 640px) {
+    .nav {
+        padding: 1.15rem var(--gap) 0.85rem;
     }
 
     #menu-trigger {
-        font-size: 30px;
-        position: relative;
-        display: block;
-        float: right;
-        margin: auto var(--gap);
-        color: var(--tint);
+        display: inline-flex;
+        align-items: center;
     }
 
     #menu-toggle:not(:checked) ~ .menu {
         display: none;
+    }
+
+    .menu {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-top: 0.55rem;
+        margin-top: 0.15rem;
+        border-top: 1px dashed var(--border);
+    }
+
+    .menu li a {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.4rem 0.5rem;
+        margin-inline-start: 0;
+        font-size: 0.9rem;
+    }
+
+    .menu li + li {
+        border-top: 1px solid var(--border);
     }
 }

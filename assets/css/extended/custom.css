@@ -77,41 +77,7 @@ a:focus-visible {
     outline: none;
 }
 
-/* hover inverse for nav bar */
-.nav a:hover,
-.nav a:focus-visible {
-    color: var(--tint);
-    background-color: transparent;
-    text-decoration: underline;
-}
-
-.nav a span:hover,
-.nav a:focus-visible span {
-    color: var(--link-hover-fg);
-    background-color: var(--link-hover-bg);
-}
-
-/* remove underlineonce inversion is showing */
-.nav a:has(span:hover),
-.nav a:focus-visible {
-    text-decoration: none;
-}
-
-/* to make theme toggle look nice when focused on with Tab key */
-#theme-toggle {
-    display: inline-flex;
-    align-items: center;
-}
-
-#theme-toggle:focus-visible {
-    background-color: var(--link-hover-bg);
-    outline: none;
-}
-
-#theme-toggle:focus-visible #moon,
-#theme-toggle:focus-visible #sun {
-    color: var(--link-hover-fg);
-}
+/* header & nav styles live in themes/tui/assets/css/common/header.css */
 
 /* pagination buttons */
 .pagination a:hover,
@@ -524,12 +490,6 @@ body:not(.dark) .related-posts li:not(:last-child) {
     box-shadow: 5px 5px var(--tertiary);
 }
 
-@media screen and (width <= 768px) {
-    .dark .menu {
-        box-shadow: 5px 5px var(--tertiary);
-    }
-}
-
 /* Hide on mobile and tablet */
 @media (width < 1450px) {
     .dynamic-toc {
@@ -890,12 +850,6 @@ body {
     font-family: var(--font-mono);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-}
-
-.nav a {
-    font-size: 0.9rem;
-    letter-spacing: 0.01em;
-    transition: background-color 120ms ease, color 120ms ease;
 }
 
 .dither-strip {
