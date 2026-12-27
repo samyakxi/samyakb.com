@@ -10,84 +10,88 @@
     --header-height: 60px;
     --footer-height: 60px;
 
-    /* Surface */
-    --theme: rgb(246, 244, 239);
-    --entry: rgb(240, 237, 230);
+    /* Phosphor Cobalt (light) */
+    --theme: #F6F8FA;
+    --entry: #FFFFFF;
+    --dither-mid: #DBEAFE;
+    --dither-fg: #1D4ED8;
 
     /* Brand */
-    --primary: rgb(26, 26, 24);
-    --tint: rgb(26, 26, 24);
-    --tint-2: rgb(74, 72, 67);
+    --primary: #1D4ED8;
+    --tint: #1D4ED8;
+    --tint-2: #2563EB;
 
     /* Text */
-    --content: rgb(32, 31, 29);
-    --secondary: rgb(102, 100, 93);
-    --tertiary: rgb(146, 143, 134);
+    --content: #0F172A;
+    --secondary: #64748B;
+    --tertiary: #94A3B8;
 
     /* Borders */
-    --border: rgb(224, 220, 211);
+    --border: #E2E8F0;
 
     /* Code Blocks */
-    --code-block-bg: rgb(22, 22, 20);
-    --code-block-fg: rgb(238, 235, 228);
-    --code-block-hover: rgb(36, 36, 33);
-    --code-block-selection: rgb(216, 212, 201);
-    --code-block-muted: rgb(150, 147, 138);
+    --code-block-bg: #0A0C10;
+    --code-block-fg: #E6EDF3;
+    --code-block-hover: #12161F;
+    --code-block-selection: #1D3557;
+    --code-block-muted: #6E7B8B;
 
-    --code-bg: rgb(235, 232, 224);
-    --code-font-color: rgb(26, 26, 24);
+    --code-bg: #EFF6FF;
+    --code-font-color: #1D4ED8;
 
     /* Blockquotes */
-    --blockquote-border: rgb(26, 26, 24);
-    --blockquote-background: rgba(26, 26, 24, 0.04);
+    --blockquote-border: #1D4ED8;
+    --blockquote-background: rgba(29, 78, 216, 0.06);
 
     /* Code Tabs */
-    --code-block-tab-text: rgb(238, 235, 228);
-    --code-block-tab-border: rgb(62, 61, 57);
+    --code-block-tab-text: #E6EDF3;
+    --code-block-tab-border: #1E2634;
 
     /* Links */
-    --link-hover-bg: rgb(26, 26, 24);
-    --link-hover-fg: rgb(246, 244, 239);
-    --link-hover-secondary: rgb(214, 210, 200);
+    --link-hover-bg: #1D4ED8;
+    --link-hover-fg: #FFFFFF;
+    --link-hover-secondary: #DBEAFE;
 }
 
 .dark {
-    /* Surface */
-    --theme: rgb(18, 18, 17);
-    --entry: rgb(24, 24, 22);
+    /* Phosphor Cobalt (dark) */
+    --theme: #0A0C10;
+    --entry: #12161F;
+    --dither-mid: #1D3557;
+    --dither-fg: #3B82F6;
 
     /* Brand */
-    --primary: rgb(234, 231, 223);
-    --tint: rgb(234, 231, 223);
-    --tint-2: rgb(192, 189, 180);
+    --primary: #3B82F6;
+    --tint: #3B82F6;
+    --tint-2: #60A5FA;
 
     /* Text */
-    --content: rgb(226, 223, 215);
-    --secondary: rgb(142, 140, 132);
-    --tertiary: rgb(96, 94, 88);
+    --content: #E6EDF3;
+    --secondary: #6E7B8B;
+    --tertiary: #4B5768;
 
     /* Borders */
-    --border: rgb(44, 44, 41);
+    --border: #1E2634;
 
     /* Code Blocks */
-    --code-block-bg: rgb(11, 11, 10);
-    --code-block-fg: rgb(234, 231, 223);
-    --code-block-hover: rgb(26, 26, 24);
-    --code-block-muted: rgb(134, 132, 124);
+    --code-block-bg: #12161F;
+    --code-block-fg: #E6EDF3;
+    --code-block-hover: #1A2230;
+    --code-block-muted: #6E7B8B;
 
-    --code-bg: rgb(28, 28, 26);
-    --code-font-color: rgb(234, 231, 223);
+    --code-bg: #12161F;
+    --code-font-color: #3B82F6;
 
     /* Blockquotes */
-    --blockquote-border: rgb(234, 231, 223);
-    --blockquote-background: rgba(234, 231, 223, 0.05);
+    --blockquote-border: #3B82F6;
+    --blockquote-background: rgba(59, 130, 246, 0.08);
 
     /* Code Tabs */
-    --code-block-tab-text: rgb(234, 231, 223);
-    --code-block-tab-border: rgb(44, 44, 41);
+    --code-block-tab-text: #E6EDF3;
+    --code-block-tab-border: #1E2634;
 
     /* Links */
-    --link-hover-bg: rgb(234, 231, 223);
-    --link-hover-fg: rgb(18, 18, 17);
-    --link-hover-secondary: rgb(46, 46, 42);
+    --link-hover-bg: #3B82F6;
+    --link-hover-fg: #0A0C10;
+    --link-hover-secondary: #1D3557;
 }
