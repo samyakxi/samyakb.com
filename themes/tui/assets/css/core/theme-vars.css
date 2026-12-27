@@ -1,13 +1,14 @@
 :root {
     color-scheme: light dark;
 
-    --font-sans: 'Geist', system-ui, sans-serif;
+    --font-mono: 'Ioskeley Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-sans: var(--font-mono);
 
     --gap: 24px;
-    --content-gap: 20px;
-    --nav-width: 720px;
-    --main-width: 80ch;
-    --header-height: 60px;
+    --content-gap: 1.25rem;
+    --nav-width: 68ch;
+    --main-width: 68ch;
+    --header-height: 56px;
     --footer-height: 60px;
 
     /* Phosphor Cobalt (light) */

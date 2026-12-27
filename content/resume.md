@@ -7,6 +7,8 @@ ShowWordCount = false
 ShowToc = false
 +++
 
+<div class="resume-page">
+
 <div class="resume-actions">
   <a href="/Samyak_Bakliwal_Golang.pdf" target="_blank" rel="noopener">[Download PDF]</a>
   <span class="resume-sep">·</span>
@@ -75,3 +77,5 @@ ShowToc = false
     </ul>
   </div>
 </section>
+
+</div>

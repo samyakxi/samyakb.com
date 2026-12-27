@@ -230,11 +230,9 @@ a:focus-visible {
     outline: none;
 }
 
-/* make regular text prettier? */
-/* https://codersblock.com/blog/nicer-text-wrapping-with-css-text-wrap/ */
 .post-content p {
     text-wrap: pretty;
-    line-height: 1.3;
+    line-height: 1.75;
 }
 
 /* balanced headings prevent awkward short last lines */
@@ -243,29 +241,28 @@ a:focus-visible {
     text-wrap: balance;
 }
 
-/* going for a more "packed" terminal look */
 .entry-content {
-    line-height: 1.3;
+    line-height: 1.65;
 }
 
 .entry-footer {
-    line-height: 1.3;
+    line-height: 1.5;
 }
 
 .post-content li {
-    line-height: 1.3;
+    line-height: 1.7;
 }
 
 .post-content ol {
-    padding-inline-start: 32px;
+    padding-inline-start: 1.5em;
 }
 
 .post-meta {
-    line-height: 1.3;
+    line-height: 1.5;
 }
 
 .post-title {
-    line-height: 1.1;
+    line-height: 1.15;
 }
 
 /* code blocks with syntax highlighting */
@@ -883,39 +880,22 @@ body:not(.dark) .related-posts li:not(:last-child) {
 }
 
 /* ==========================================================================
-   Minimal dither theme layer (dither branch)
+   Minimal dither theme layer + Tailwind prose proportions
    ========================================================================== */
 
 body {
     background-image: none;
     background-color: var(--theme);
     color: var(--content);
-    font-feature-settings: "ss01", "cv01";
+    font-family: var(--font-mono);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
 
-.nav {
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-}
-
 .nav a {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     letter-spacing: 0.01em;
     transition: background-color 120ms ease, color 120ms ease;
-}
-
-.minimal-home {
-    margin: 1.5rem 0 2rem;
-    padding: 0;
-    border: none;
-    background: transparent;
-}
-
-.dither-frame {
-    margin-bottom: 1.5rem;
-    overflow: hidden;
 }
 
 .dither-strip {
@@ -925,41 +905,11 @@ body {
     border: none;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
-    opacity: 0.92;
-}
-
-.home-identity {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-}
-
-.home-title {
-    margin: 0;
-    font-size: 1.75rem;
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: var(--primary);
-}
-
-.home-subtitle {
-    margin: 0;
-    color: var(--secondary);
-    font-size: 0.98rem;
-    line-height: 1.5;
-}
-
-.hairline-divider {
-    height: 1px;
-    margin: 1.75rem 0 1.5rem;
-    background: var(--border);
 }
 
 .recent-header {
     display: block;
-    margin-top: 0;
-    margin-bottom: 1rem;
+    margin: 0 0 1.25rem;
 }
 
 .recent-header::after {
@@ -967,7 +917,7 @@ body {
 }
 
 .recent-header h2 {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -977,6 +927,7 @@ body {
 
 .post-entry:not(:last-child),
 .related-posts li:not(:last-child) {
+    padding-bottom: 1.25rem;
     border-bottom: 1px solid var(--border);
     box-shadow: none;
 }
@@ -987,37 +938,60 @@ body:not(.dark) .related-posts li:not(:last-child) {
 }
 
 .post-link {
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.35;
     transition: color 120ms ease, background-color 120ms ease;
 }
 
-.post-content p {
-    line-height: 1.65;
+.post-footer {
+    margin-top: 2.5rem;
 }
 
+/* Flush footer: zero blank gap above animated dither diagram */
 .footer {
-    border-top: 1px solid var(--border);
-    padding-top: 1.5rem;
-    margin-top: 3rem;
+    border-top: none;
+    padding-top: 0;
+    margin-top: 2rem;
 }
 
 .footer-dither {
-    margin: 0 auto 1.35rem;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
     max-width: 100%;
     overflow: hidden;
 }
 
+.footer-meta {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+    margin-top: 0;
+    font-size: 0.8125rem;
+    line-height: 1.75;
+}
+
 /* ==========================================================================
-   Resume page
+   Resume page (Tailwind prose proportions, NO #/##/### heading prefixes)
    ========================================================================== */
+
+.resume-page :is(h1, h2, h3, h4, h5, h6)::before {
+    content: none !important;
+}
+
+.resume-page :is(h1, h2, h3, h4, h5, h6) {
+    text-transform: none;
+    letter-spacing: -0.02em;
+}
 
 .resume-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.45rem 0.65rem;
-    font-size: 0.88rem;
+    gap: 0.35rem 0.65rem;
+    font-size: 0.875rem;
     padding-bottom: 1.25rem;
-    margin-bottom: 1.75rem;
+    margin-bottom: 2rem;
     border-bottom: 1px solid var(--border);
 }
 
@@ -1026,7 +1000,11 @@ body:not(.dark) .related-posts li:not(:last-child) {
 }
 
 .resume-section {
-    margin-bottom: 2rem;
+    margin-bottom: 2.25rem;
+}
+
+.resume-section:last-child {
+    margin-bottom: 0;
 }
 
 .resume-section-head {
@@ -1035,36 +1013,62 @@ body:not(.dark) .related-posts li:not(:last-child) {
     align-items: baseline;
     justify-content: space-between;
     gap: 0.5rem;
+    margin-bottom: 0.85rem;
 }
 
 .resume-section h2 {
     margin: 0 0 0.85rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--secondary);
+    font-size: 1.45em;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--primary);
+}
+
+.resume-section-head h2 {
+    margin-bottom: 0;
 }
 
 .resume-note {
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
     color: var(--secondary);
+}
+
+.resume-page p {
+    margin: 0 0 1.15em;
+    line-height: 1.75;
+}
+
+.resume-page p:last-child {
+    margin-bottom: 0;
+}
+
+.resume-page ul {
+    margin: 0.75em 0 0;
+    padding-inline-start: 1.4em;
+}
+
+.resume-page li {
+    margin: 0.45em 0;
+    line-height: 1.7;
 }
 
 .resume-skills {
     display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    gap: 0.45rem 1rem;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 0.55rem 1rem;
     margin: 0;
 }
 
 .resume-skills dt {
+    width: auto;
     color: var(--secondary);
     font-weight: 600;
 }
 
 .resume-skills dd {
+    width: auto;
     margin: 0;
+    padding: 0;
 }
 
 .resume-role {
@@ -1076,6 +1080,7 @@ body:not(.dark) .related-posts li:not(:last-child) {
 .resume-role:last-child {
     border-bottom: none;
     padding-bottom: 0;
+    margin-bottom: 0;
 }
 
 .resume-role-head {
@@ -1084,36 +1089,39 @@ body:not(.dark) .related-posts li:not(:last-child) {
     align-items: baseline;
     justify-content: space-between;
     gap: 0.25rem 1rem;
+    margin-bottom: 0.2rem;
 }
 
 .resume-role-head h3 {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 1.2em;
+    font-weight: 600;
+    line-height: 1.35;
     color: var(--primary);
 }
 
 .resume-meta-inline {
     font-weight: 400;
-    font-size: 0.88rem;
+    font-size: 0.82em;
     color: var(--secondary);
 }
 
 .resume-dates {
-    font-size: 0.82rem;
+    font-size: 0.8125rem;
     color: var(--secondary);
     font-variant-numeric: tabular-nums;
 }
 
 .resume-title {
-    margin: 0.15rem 0 0.75rem;
-    font-size: 0.92rem;
+    margin: 0 0 0.75rem !important;
+    font-size: 0.95rem;
     color: var(--secondary);
 }
 
 .resume-tenure {
     list-style: none;
-    padding: 0;
-    margin: 0.45rem 0 0.85rem;
+    padding-inline-start: 0 !important;
+    margin: 0.4rem 0 0.9rem !important;
 }
 
 .resume-tenure li {
@@ -1121,9 +1129,9 @@ body:not(.dark) .related-posts li:not(:last-child) {
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.5rem;
-    font-size: 0.9rem;
+    font-size: 0.9375rem;
     color: var(--content);
-    padding: 0.1rem 0;
+    margin: 0.15rem 0;
 }
 
 @media (max-width: 560px) {
@@ -1132,9 +1140,10 @@ body:not(.dark) .related-posts li:not(:last-child) {
         gap: 0.15rem;
     }
     .resume-skills dd {
-        margin-bottom: 0.55rem;
+        margin-bottom: 0.65rem;
     }
 }
+
 
 
 

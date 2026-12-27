@@ -1,18 +1,33 @@
-/* custom font: Commit Mono */
-/* https://commitmono.com/ */
+/* Ioskeley Mono v2.2.0 — https://github.com/ahatem/IoskeleyMono */
 @font-face {
-    font-family: 'Geist';
-    src: url('/Geist.woff2') format('woff2');
-    font-weight: 100 900;
+    font-family: 'Ioskeley Mono';
+    src: url('/fonts/IoskeleyMono-Regular.woff2') format('woff2');
+    font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Geist';
-    src: url('/Geist-Italic.woff2') format('woff2');
-    font-weight: 100 900;
+    font-family: 'Ioskeley Mono';
+    src: url('/fonts/IoskeleyMono-Italic.woff2') format('woff2');
+    font-weight: 400;
     font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Ioskeley Mono';
+    src: url('/fonts/IoskeleyMono-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Ioskeley Mono';
+    src: url('/fonts/IoskeleyMono-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
     font-display: swap;
 }
 
@@ -27,6 +42,7 @@ html {
     scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    font-size: 16px;
 }
 
 a,
@@ -39,16 +55,18 @@ h4,
 h5,
 h6 {
     color: var(--primary);
-    font-size: 0.875rem;
 }
 
 body {
-    font-family: var(--font-sans);
-    font-size: 0.875rem; /* 14px */
-    font-feature-settings: "ss03", "ss04", "ss05";
-    line-height: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem; /* 15px — ideal optical size for Ioskeley Mono */
+    line-height: 1.75;
     word-break: break-word;
     background: var(--theme);
+    color: var(--content);
 }
 
 article,
@@ -71,15 +89,12 @@ h3,
 h4,
 h5,
 h6 {
-    line-height: 1.2;
+    line-height: 1.3;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 0;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
 p {
     margin-top: 0;
     margin-bottom: 0;

@@ -1,9 +1,10 @@
 .main {
     position: relative;
-    min-height: calc(100dvh - var(--header-height) - var(--footer-height));
+    flex: 1 0 auto;
+    width: 100%;
     max-width: var(--main-width);
-    margin: auto;
-    padding: var(--gap);
+    margin: 0 auto;
+    padding: 1.5rem var(--gap) 2.5rem;
 }
 
 .pagination {

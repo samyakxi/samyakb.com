@@ -1,11 +1,13 @@
 .nav {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
+    width: 100%;
     max-width: var(--main-width);
-    margin-inline-start: auto;
-    margin-inline-end: auto;
-    line-height: var(--header-height);
+    margin: 0 auto;
+    padding: 0.75rem var(--gap);
+    line-height: 1.5;
 }
 
 .nav a {
@@ -15,7 +17,8 @@
 .logo,
 .menu {
     display: flex;
-    margin: auto var(--gap);
+    align-items: center;
+    margin: 0;
 }
 
 .logo {
