@@ -881,3 +881,260 @@ body:not(.dark) .related-posts li:not(:last-child) {
     background-clip: border-box;
     outline: none;
 }
+
+/* ==========================================================================
+   Minimal dither theme layer (dither branch)
+   ========================================================================== */
+
+body {
+    background-image: none;
+    background-color: var(--theme);
+    color: var(--content);
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.nav {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.nav a {
+    font-size: 0.92rem;
+    letter-spacing: 0.01em;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+.minimal-home {
+    margin: 1.5rem 0 2rem;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+.dither-frame {
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.dither-strip {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: none;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    opacity: 0.92;
+}
+
+.home-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.home-title {
+    margin: 0;
+    font-size: 1.75rem;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--primary);
+}
+
+.home-subtitle {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 0.98rem;
+    line-height: 1.5;
+}
+
+.hairline-divider {
+    height: 1px;
+    margin: 1.75rem 0 1.5rem;
+    background: var(--border);
+}
+
+.recent-header {
+    display: block;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.recent-header::after {
+    content: none;
+}
+
+.recent-header h2 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--secondary);
+    margin: 0;
+}
+
+.post-entry:not(:last-child),
+.related-posts li:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+    box-shadow: none;
+}
+
+body:not(.dark) .post-entry:not(:last-child),
+body:not(.dark) .related-posts li:not(:last-child) {
+    box-shadow: none;
+}
+
+.post-link {
+    transition: color 120ms ease, background-color 120ms ease;
+}
+
+.post-content p {
+    line-height: 1.65;
+}
+
+.footer {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    margin-top: 3rem;
+}
+
+.footer-dither {
+    margin: 0 auto 1.35rem;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   Resume page
+   ========================================================================== */
+
+.resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.65rem;
+    font-size: 0.88rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.resume-sep {
+    color: var(--tertiary);
+}
+
+.resume-section {
+    margin-bottom: 2rem;
+}
+
+.resume-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.resume-section h2 {
+    margin: 0 0 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--secondary);
+}
+
+.resume-note {
+    font-size: 0.78rem;
+    color: var(--secondary);
+}
+
+.resume-skills {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.45rem 1rem;
+    margin: 0;
+}
+
+.resume-skills dt {
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+.resume-skills dd {
+    margin: 0;
+}
+
+.resume-role {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.resume-role:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.resume-role-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+}
+
+.resume-role-head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--primary);
+}
+
+.resume-meta-inline {
+    font-weight: 400;
+    font-size: 0.88rem;
+    color: var(--secondary);
+}
+
+.resume-dates {
+    font-size: 0.82rem;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.resume-title {
+    margin: 0.15rem 0 0.75rem;
+    font-size: 0.92rem;
+    color: var(--secondary);
+}
+
+.resume-tenure {
+    list-style: none;
+    padding: 0;
+    margin: 0.45rem 0 0.85rem;
+}
+
+.resume-tenure li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--content);
+    padding: 0.1rem 0;
+}
+
+@media (max-width: 560px) {
+    .resume-skills {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+    }
+    .resume-skills dd {
+        margin-bottom: 0.55rem;
+    }
+}
+
+
+

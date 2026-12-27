@@ -1,7 +1,13 @@
 name: Deploy to Cloudflare Workers
 
 on:
-  workflow_dispatch:  # Adds the manual "Run workflow" button in GitHub Actions tab
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -14,13 +20,35 @@ jobs:
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: '0.163.3'
-          extended: true  # remove if you don't use SCSS/extended features
+          extended: true
 
       - name: Build
         run: hugo --minify --cleanDestinationDir
 
-      - name: Deploy to Cloudflare Workers
+      - name: Deploy Production (main)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CF_TOKEN }}
           accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          command: deploy
+
+      - name: Compute Preview Alias
+        if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+        id: alias
+        shell: bash
+        run: |
+          RAW="${{ github.head_ref || github.ref_name }}"
+          SLUG=$(echo "$RAW" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9-]+/-/g; s/^-+//; s/-+$//' | cut -c1-50)
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy Branch Preview (*.workers.dev only)
+        if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+        id: preview
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          command: versions upload --preview-alias ${{ steps.alias.outputs.slug }}

@@ -45,6 +45,9 @@ languages:
         - name: Search
           url: search/
           weight: 4
+        - name: Resume
+          url: resume/
+          weight: 5
         - name: About
           url: about/
           weight: 6
