@@ -8,3 +8,5 @@ command = "chmod a+x build.sh && ./build.sh"
 
 [assets]
 directory = "./public"
+
+[previews]
