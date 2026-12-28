@@ -25,7 +25,6 @@
 .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
     color: var(--content);
     text-decoration: none;
     font-size: 1rem;
@@ -34,12 +33,6 @@
     line-height: 1.2;
     padding: 2px 4px 2px 0;
     transition: color 120ms ease, background-color 120ms ease;
-}
-
-.brand-mark {
-    flex-shrink: 0;
-    color: var(--tint);
-    transition: color 120ms ease, transform 220ms steps(2);
 }
 
 .brand-name {
@@ -57,12 +50,6 @@
     outline: none;
 }
 
-.brand:hover .brand-mark,
-.brand:focus-visible .brand-mark {
-    color: var(--link-hover-fg);
-    transform: rotate(45deg);
-}
-
 .header-controls {
     display: inline-flex;
     align-items: center;
@@ -73,11 +60,9 @@
 button#theme-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 0.2rem;
-    padding: 2px 4px;
+    justify-content: center;
+    padding: 4px;
     margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
     line-height: 1;
     color: var(--tint);
     background: transparent;
@@ -86,24 +71,13 @@ button#theme-toggle {
     transition: color 120ms ease, background-color 120ms ease;
 }
 
-.ascii-bracket {
-    color: var(--tertiary);
-    transition: color 120ms ease;
-}
-
-body.dark #moon {
-    display: none;
-}
-
-body:not(.dark) #sun {
-    display: none;
-}
-
-#moon,
 #sun {
     display: block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
     color: var(--tint);
-    transition: color 120ms ease;
+    transition: color 120ms ease, transform 220ms steps(2);
 }
 
 button#theme-toggle:hover,
@@ -113,13 +87,10 @@ button#theme-toggle:focus-visible {
     outline: none;
 }
 
-button#theme-toggle:hover .ascii-bracket,
-button#theme-toggle:focus-visible .ascii-bracket,
-button#theme-toggle:hover #moon,
 button#theme-toggle:hover #sun,
-button#theme-toggle:focus-visible #moon,
 button#theme-toggle:focus-visible #sun {
     color: var(--link-hover-fg);
+    transform: rotate(45deg);
 }
 
 .menu {

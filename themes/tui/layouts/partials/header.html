@@ -37,45 +37,22 @@
         <div class="header-top">
             {{- $label_text := (site.Params.label.text | default site.Title) }}
             <a class="brand" href="{{ "" | absLangURL }}" accesskey="h" title="{{ $label_text }} (Alt + H)">
-                <svg class="brand-mark" width="16" height="16" viewBox="0 0 9 9" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
-                    <rect x="4" y="0" width="1" height="1"/>
-                    <rect x="1" y="1" width="1" height="1"/>
-                    <rect x="7" y="1" width="1" height="1"/>
-                    <rect x="3" y="3" width="3" height="3"/>
-                    <rect x="0" y="4" width="1" height="1"/>
-                    <rect x="8" y="4" width="1" height="1"/>
-                    <rect x="1" y="7" width="1" height="1"/>
-                    <rect x="7" y="7" width="1" height="1"/>
-                    <rect x="4" y="8" width="1" height="1"/>
-                </svg>
                 <span class="brand-name">{{ $label_text }}</span>
             </a>
 
             <div class="header-controls">
                 <button id="theme-toggle" type="button" accesskey="t" title="Toggle theme (Alt + T)" aria-label="Toggle color theme">
-                    <span class="ascii-bracket" aria-hidden="true">[</span>
-                    <svg id="moon" width="14" height="14" viewBox="0 0 9 9" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
-                        <rect x="4" y="1" width="2" height="1"/>
-                        <rect x="2" y="2" width="2" height="1"/>
-                        <rect x="2" y="3" width="1" height="1"/>
-                        <rect x="1" y="4" width="2" height="1"/>
-                        <rect x="2" y="5" width="1" height="1"/>
-                        <rect x="2" y="6" width="2" height="1"/>
-                        <rect x="4" y="7" width="3" height="1"/>
-                        <rect x="6" y="6" width="1" height="1"/>
-                    </svg>
-                    <svg id="sun" width="14" height="14" viewBox="0 0 9 9" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
-                        <rect x="4" y="0" width="1" height="1"/>
+                    <svg id="sun" width="14" height="14" viewBox="0 0 7 7" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                        <rect x="3" y="0" width="1" height="1"/>
                         <rect x="1" y="1" width="1" height="1"/>
-                        <rect x="7" y="1" width="1" height="1"/>
-                        <rect x="3" y="3" width="3" height="3"/>
-                        <rect x="0" y="4" width="1" height="1"/>
-                        <rect x="8" y="4" width="1" height="1"/>
-                        <rect x="1" y="7" width="1" height="1"/>
-                        <rect x="7" y="7" width="1" height="1"/>
-                        <rect x="4" y="8" width="1" height="1"/>
+                        <rect x="5" y="1" width="1" height="1"/>
+                        <rect x="2" y="2" width="3" height="3"/>
+                        <rect x="0" y="3" width="1" height="1"/>
+                        <rect x="6" y="3" width="1" height="1"/>
+                        <rect x="1" y="5" width="1" height="1"/>
+                        <rect x="5" y="5" width="1" height="1"/>
+                        <rect x="3" y="6" width="1" height="1"/>
                     </svg>
-                    <span class="ascii-bracket" aria-hidden="true">]</span>
                 </button>
 
                 <label for="menu-toggle" id="menu-trigger" aria-label="Toggle menu">
